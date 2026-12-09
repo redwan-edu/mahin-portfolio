@@ -1,0 +1,2242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfolio 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@300..900&family=Fraunces:opsz,wght,SOFT@9..144,600..900,0..100&family=Manrope:wght@300..800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /*
+VOICE: quiet, confident, studio-grade: a designer's presentation deck turned into a website.
+IDEA: the 2026 portfolio deck: every section is a wide slide with tiny corner type, read top to bottom.
+PICTURE: glitched flared PORTFOLIO over warped contour lines; green light-swoosh dividers; a blinds-lit portrait.
+COLOUR and TYPE: charcoal #1b1b1b, panel #222, band #4b4b4b, bone #efece4, one neon green; Fraunces display, Archivo labels, Manrope body.
+LAYOUT: full-bleed slides; split text/stage product slides; grey vertical band + outline cards; floating pill nav.
+*/
+      :root {
+        color-scheme: dark;
+        --bg: #1b1b1b;
+        --side: #191919;
+        --panel: #222222;
+        --band: #4b4b4b;
+        --ink: #efece4;
+        --mute: #b4b1a9;
+        --dim: #85827b;
+        --line: rgba(239, 236, 228, 0.5);
+        --hair: rgba(239, 236, 228, 0.16);
+        --green: #3ad11c;
+        --disp: "Fraunces", Georgia, serif;
+        --lab: "Archivo", "Helvetica Neue", Arial, sans-serif;
+        --body: "Manrope", system-ui, sans-serif;
+        --pad: clamp(16px, 3vw, 44px);
+        --spk: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z'/%3E%3C/svg%3E");
+        --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+      :root[data-theme="light"],
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 16px/1.55 var(--body);
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      p,
+      ul,
+      dl,
+      dd {
+        margin: 0;
+      }
+      ul {
+        padding: 0;
+        list-style: none;
+      }
+      .slide {
+        position: relative;
+        min-height: clamp(600px, 50vw + 60px, 100svh);
+        overflow: hidden;
+        isolation: isolate;
+      }
+      .topo::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: var(--topo-a, none) center/100% 100% no-repeat;
+      }
+      .topo.b::before {
+        background-image: var(--topo-b, none);
+      }
+      .corner {
+        position: absolute;
+        z-index: 3;
+        font: 500 13px/1.35 var(--body);
+        color: var(--dim);
+        max-width: 250px;
+      }
+      .tl {
+        top: 30px;
+        left: var(--pad);
+      }
+      .tr {
+        top: 30px;
+        right: var(--pad);
+        text-align: right;
+      }
+      .bl {
+        bottom: 30px;
+        left: var(--pad);
+      }
+      .br {
+        bottom: 30px;
+        right: var(--pad);
+        text-align: right;
+      }
+      .cap {
+        font: 800 13px/1 var(--lab);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--ink);
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.1em;
+        padding: 0.2em 1.05em;
+        border: 1.5px solid rgba(239, 236, 228, 0.72);
+        border-radius: 999px;
+        font: 500 clamp(12px, 1.15vw, 17px)/1 var(--body);
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .pill.sm {
+        font-size: clamp(12px, 1vw, 15px);
+        padding: 0.2em 0.8em;
+      }
+      .star {
+        position: relative;
+      }
+      .star::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: var(--sy, 57%);
+        width: 0.25em;
+        height: 0.25em;
+        translate: -50% -50%;
+        background: currentColor;
+        -webkit-mask: var(--spk) center/contain no-repeat;
+        mask: var(--spk) center/contain no-repeat;
+      }
+      .spark {
+        width: 1em;
+        height: 1em;
+        fill: currentColor;
+      }
+
+      /* nav */
+      .nav {
+        position: fixed;
+        z-index: 50;
+        top: 16px;
+        left: 50%;
+        translate: -50% 0;
+        display: flex;
+        gap: 2px;
+        padding: 4px;
+        border: 1px solid var(--hair);
+        border-radius: 999px;
+        background: rgba(24, 24, 24, 0.78);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+      }
+      .nav a {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 40px;
+        padding: 0 15px;
+        border-radius: 999px;
+        text-decoration: none;
+        font: 700 12px var(--lab);
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: var(--mute);
+        white-space: nowrap;
+        transition:
+          color 0.2s,
+          background 0.2s;
+      }
+      .nav a::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--green);
+        scale: 0;
+        transition: scale 0.25s;
+      }
+      .nav a:hover {
+        color: var(--ink);
+      }
+      .nav a.on {
+        color: var(--ink);
+        background: rgba(239, 236, 228, 0.08);
+      }
+      .nav a.on::before {
+        scale: 1;
+      }
+      :focus-visible {
+        outline: 2px solid var(--green);
+        outline-offset: 3px;
+      }
+
+      /* intro */
+      .intro {
+        display: grid;
+        place-items: center;
+        padding: 110px var(--pad);
+      }
+      .intro-in {
+        width: fit-content;
+        max-width: 100%;
+      }
+      .mega {
+        position: relative;
+        margin: 0.16em 0 0.1em;
+        font: 700 clamp(46px, 10.8vw, 210px)/0.86 var(--disp);
+        font-variation-settings:
+          "opsz" 60,
+          "SOFT" 0;
+        letter-spacing: -0.006em;
+        white-space: nowrap;
+      }
+      .smear {
+        position: absolute;
+        left: 0;
+        top: 0;
+        pointer-events: none;
+        filter: blur(1.2px);
+        opacity: 0.92;
+        -webkit-mask: repeating-linear-gradient(
+          90deg,
+          #000 0 0.06em,
+          rgba(0, 0, 0, 0.5) 0.06em 0.09em,
+          #000 0.09em 0.12em,
+          rgba(0, 0, 0, 0.15) 0.12em 0.14em
+        );
+        mask: repeating-linear-gradient(
+          90deg,
+          #000 0 0.06em,
+          rgba(0, 0, 0, 0.5) 0.06em 0.09em,
+          #000 0.09em 0.12em,
+          rgba(0, 0, 0, 0.15) 0.12em 0.14em
+        );
+      }
+      .s1 {
+        clip-path: inset(12% 69% 80% 0);
+        transform-origin: 0 20%;
+        scale: 1 2.9;
+        translate: -0.05em 0;
+        animation: jit 5.5s steps(1) infinite;
+      }
+      .s2 {
+        clip-path: inset(83% 0 9% 61%);
+        transform-origin: 0 83%;
+        scale: 1 2.5;
+        translate: 0.06em 0;
+        animation: jit 5.5s steps(1) -2.7s infinite;
+      }
+      @keyframes jit {
+        0%,
+        82%,
+        100% {
+          translate: -0.05em 0;
+        }
+        85% {
+          translate: 0.12em 0;
+        }
+        89% {
+          translate: -0.14em 0;
+        }
+        93% {
+          translate: 0.04em 0;
+        }
+      }
+      .name {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.6em;
+        font: 500 clamp(18px, 2.35vw, 42px)/1.1 var(--body);
+        letter-spacing: 0.015em;
+        text-transform: uppercase;
+      }
+
+      /* profile */
+      .profile {
+        display: grid;
+        grid-template-columns: minmax(0, 44%) 1fr;
+        background: var(--bg);
+      }
+      .hi-copy {
+        position: relative;
+        z-index: 2;
+        align-self: center;
+        padding: 110px 0 110px 9vw;
+        max-width: calc(9vw + 470px);
+      }
+      .hi {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.06em;
+        font: 700 clamp(64px, 7.6vw, 128px)/0.95 var(--disp);
+        font-variation-settings:
+          "opsz" 60,
+          "SOFT" 0;
+        margin-bottom: 0.28em;
+      }
+      .hi .spark {
+        width: 0.34em;
+        height: 0.34em;
+        margin-top: 0.1em;
+      }
+      .hi-copy p {
+        font-size: clamp(14px, 1.05vw, 16px);
+        line-height: 1.6;
+        color: var(--mute);
+        text-align: justify;
+        hyphens: auto;
+      }
+      .hi-copy p + p {
+        margin-top: 1em;
+      }
+      .portrait {
+        position: absolute;
+        inset: 0 0 0 30%;
+        margin: 0;
+        -webkit-mask: linear-gradient(90deg, transparent, #000 24%);
+        mask: linear-gradient(90deg, transparent, #000 24%);
+      }
+      .portrait svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      /* education */
+      .edu {
+        display: grid;
+        grid-template-columns: minmax(84px, 15.5%) 1fr;
+      }
+      .band {
+        background: var(--band);
+        display: grid;
+        place-items: center;
+      }
+      .band h2 {
+        writing-mode: vertical-rl;
+        rotate: 180deg;
+        font: 800 clamp(44px, 5vw, 86px)/1 var(--lab);
+        letter-spacing: 0.01em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .edu-grid {
+        align-self: center;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(16px, 2.6vw, 40px);
+        width: min(100%, 1160px);
+        margin: auto;
+        padding: 100px clamp(20px, 4.4vw, 72px);
+        align-items: start;
+      }
+      .col {
+        display: grid;
+        gap: clamp(16px, 2vw, 26px);
+      }
+      .card {
+        border: 1.5px solid var(--line);
+        border-radius: 14px;
+        padding: clamp(16px, 1.6vw, 22px);
+      }
+      .card h3 {
+        font: 800 clamp(18px, 1.55vw, 24px)/1 var(--lab);
+        letter-spacing: 0.01em;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+      .deg {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 4px 14px;
+        font-size: 14px;
+      }
+      .deg dt {
+        color: var(--mute);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .deg dd small {
+        display: block;
+        color: var(--dim);
+        font-size: 13px;
+        margin-bottom: 8px;
+      }
+      .lang li {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 14px;
+        padding: 3px 0;
+      }
+      .lang span {
+        color: var(--dim);
+      }
+      .tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+      }
+      .tool {
+        width: 40px;
+        height: 40px;
+        border-radius: 9px;
+        display: grid;
+        place-items: center;
+        font: 800 15px var(--lab);
+        border: 1.5px solid currentColor;
+        background: color-mix(in srgb, currentColor 14%, #0c0c0c);
+      }
+      .tline {
+        position: relative;
+        padding-left: 24px;
+        display: grid;
+        gap: 15px;
+      }
+      .tline::before {
+        content: "";
+        position: absolute;
+        left: 4px;
+        top: 7px;
+        bottom: 7px;
+        width: 1px;
+        background: var(--line);
+      }
+      .tline li {
+        position: relative;
+        font-size: 13px;
+        line-height: 1.4;
+        color: var(--mute);
+      }
+      .tline li::before,
+      .skills h4::before {
+        content: "";
+        position: absolute;
+        left: -24px;
+        top: 5px;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--green);
+      }
+      .tline b,
+      .skills h4 {
+        font: 700 14px/1.3 var(--body);
+        color: var(--ink);
+      }
+      .tag {
+        margin-left: 6px;
+        font-size: 12px;
+        color: var(--green);
+      }
+      .tline time {
+        display: block;
+        color: var(--dim);
+        font-size: 13px;
+      }
+      .skills {
+        display: grid;
+        gap: 16px;
+        padding-left: 24px;
+      }
+      .skills li {
+        position: relative;
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--mute);
+      }
+      .skills h4 {
+        position: relative;
+        margin-bottom: 3px;
+      }
+
+      /* dividers */
+      .divider {
+        display: grid;
+        place-items: center;
+        background: #141414;
+      }
+      .divider .swoosh {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+      }
+      .divider::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: var(--noise);
+        opacity: 0.22;
+        mix-blend-mode: overlay;
+      }
+      .divt {
+        position: relative;
+        padding: 0 var(--pad);
+        text-align: center;
+        font: 800 clamp(30px, 4.3vw, 72px)/1.05 var(--lab);
+        text-transform: uppercase;
+        letter-spacing: 0.01em;
+        text-wrap: balance;
+      }
+      .divt span {
+        font-weight: 300;
+      }
+
+      /* product slides */
+      .proj {
+        display: grid;
+        grid-template-columns: minmax(250px, 26%) 1fr;
+        background: var(--panel);
+      }
+      .side {
+        background: var(--side);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 16px;
+        padding: 100px var(--pad);
+      }
+      .side h3 {
+        font: 700 clamp(22px, 1.9vw, 30px)/1.15 var(--lab);
+      }
+      .side p {
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--mute);
+        text-align: justify;
+        hyphens: auto;
+      }
+      .meta {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 6px 16px;
+        font-size: 13px;
+        padding-top: 4px;
+      }
+      .meta dt {
+        color: var(--dim);
+      }
+      .btn {
+        align-self: flex-start;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 0 18px;
+        margin-top: 6px;
+        border: 1.5px solid rgba(239, 236, 228, 0.72);
+        border-radius: 999px;
+        font: 600 13px var(--body);
+        text-decoration: none;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .btn:hover {
+        background: var(--ink);
+        color: #151515;
+      }
+      .stage {
+        container-type: inline-size;
+        display: grid;
+        place-items: center;
+        padding: 96px clamp(20px, 4vw, 70px);
+      }
+      .fit {
+        width: min(100%, 92cqw);
+        max-width: 1000px;
+      }
+
+      /* pulse mock */
+      .web {
+        aspect-ratio: 16/10;
+        display: flex;
+        flex-direction: column;
+        font-size: max(7px, 1.32cqw);
+        background: #121212;
+        border: 1px solid #333;
+        border-radius: 1em;
+        overflow: hidden;
+        box-shadow: 0 3em 6em rgba(0, 0, 0, 0.45);
+      }
+      .wbar {
+        display: flex;
+        align-items: center;
+        gap: 0.45em;
+        padding: 0.75em 1em;
+        background: #1c1c1c;
+        border-bottom: 1px solid #2c2c2c;
+      }
+      .wbar i {
+        width: 0.75em;
+        height: 0.75em;
+        border-radius: 50%;
+        background: #3a3a3a;
+      }
+      .wbar span {
+        margin: 0 auto;
+        padding: 0.25em 2.4em;
+        border-radius: 99px;
+        background: #262626;
+        color: #8c8a84;
+        font-size: 0.85em;
+      }
+      .app {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 4.2em 1fr;
+        min-height: 0;
+      }
+      .rail {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.1em;
+        padding: 1.2em 0;
+        border-right: 1px solid #262626;
+      }
+      .rail b {
+        width: 1.8em;
+        height: 1.8em;
+        border-radius: 0.5em;
+        background: var(--green);
+      }
+      .rail i {
+        width: 1.3em;
+        height: 1.3em;
+        border-radius: 0.35em;
+        background: #2d2d2d;
+      }
+      .rail i.on {
+        background: #4a4a4a;
+      }
+      .main {
+        display: grid;
+        grid-template-rows: auto auto 1fr;
+        gap: 1.1em;
+        padding: 1.3em 1.5em;
+        min-height: 0;
+      }
+      .wtop {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .wtop small {
+        display: block;
+        color: #8c8a84;
+        font-size: 0.85em;
+      }
+      .wtop strong {
+        font: 700 1.7em/1.1 var(--lab);
+      }
+      .chip {
+        padding: 0.4em 1em;
+        border: 1px solid #3a3a3a;
+        border-radius: 99px;
+        color: #c9c6bf;
+        font-size: 0.85em;
+      }
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.8em;
+      }
+      .kpi,
+      .wcard {
+        background: #1b1b1b;
+        border: 1px solid #2a2a2a;
+        border-radius: 0.7em;
+        padding: 0.9em 1em;
+      }
+      .kpi small {
+        color: #8c8a84;
+        font-size: 0.82em;
+      }
+      .kpi strong {
+        display: block;
+        font: 700 1.75em/1.2 var(--lab);
+        font-variant-numeric: tabular-nums;
+      }
+      .kpi em {
+        font-style: normal;
+        font-size: 0.82em;
+        color: var(--green);
+      }
+      .row2 {
+        display: grid;
+        grid-template-columns: 1.75fr 1fr;
+        gap: 0.8em;
+        min-height: 0;
+      }
+      .wcard {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6em;
+        min-height: 0;
+      }
+      .wch {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.9em;
+      }
+      .wch span {
+        color: #8c8a84;
+      }
+      .wcard svg {
+        flex: 1;
+        width: 100%;
+        min-height: 0;
+      }
+      .chan {
+        display: grid;
+        gap: 0.25em;
+        font-size: 0.85em;
+      }
+      .chan div {
+        display: flex;
+        justify-content: space-between;
+        color: #c9c6bf;
+      }
+      .chan p {
+        height: 0.5em;
+        border-radius: 99px;
+        background: #262626;
+        margin-bottom: 0.45em;
+      }
+      .chan p i {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--green);
+      }
+
+      /* orbit phones */
+      .phones {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 3.5cqw;
+      }
+      .phone {
+        width: 21cqw;
+        max-width: 230px;
+        aspect-ratio: 9/19;
+        padding: 0.7cqw;
+        border-radius: 3.4cqw;
+        background: #0a0a0a;
+        border: 1px solid #333;
+        box-shadow: 0 3cqw 6cqw rgba(0, 0, 0, 0.5);
+      }
+      .phone.big {
+        width: 24cqw;
+        max-width: 262px;
+      }
+      .scr {
+        position: relative;
+        height: 100%;
+        border-radius: 2.8cqw;
+        overflow: hidden;
+        background: #f4f2ec;
+        color: #151515;
+        font-size: max(6px, min(1.2cqw, 13px));
+        padding: 3.4em 1.5em 1.5em;
+        display: flex;
+        flex-direction: column;
+        gap: 1em;
+      }
+      .scr::before {
+        content: "";
+        position: absolute;
+        top: 0.9em;
+        left: 50%;
+        translate: -50% 0;
+        width: 28%;
+        height: 1.3em;
+        border-radius: 99px;
+        background: #0a0a0a;
+      }
+      .scr h5 {
+        font: 800 2.1em/1 var(--lab);
+        margin: 0;
+      }
+      .scr small {
+        color: #77746d;
+        font-size: 0.9em;
+      }
+      .ringw {
+        position: relative;
+        width: 62%;
+        margin: 0.4em auto;
+      }
+      .ringw svg {
+        display: block;
+        width: 100%;
+      }
+      .ringw b {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font: 800 1.6em var(--lab);
+      }
+      .hab {
+        display: grid;
+        gap: 0.55em;
+      }
+      .hab li {
+        display: flex;
+        align-items: center;
+        gap: 0.7em;
+        padding: 0.7em 0.8em;
+        border-radius: 0.8em;
+        background: #e8e5dc;
+        font-weight: 600;
+      }
+      .hab i {
+        width: 1.3em;
+        height: 1.3em;
+        border-radius: 50%;
+        border: 2px solid #151515;
+        flex: none;
+      }
+      .hab i.ok {
+        background: var(--green);
+        border-color: var(--green);
+      }
+      .scr.g {
+        background: var(--green);
+      }
+      .scr.g .n {
+        font: 700 7.5em/0.9 var(--disp);
+        font-variation-settings: "opsz" 60;
+        margin-top: 0.3em;
+      }
+      .wk {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 0.4em;
+        align-items: end;
+        height: 7em;
+        margin-top: auto;
+      }
+      .wk i {
+        background: #151515;
+        border-radius: 0.35em 0.35em 0.2em 0.2em;
+      }
+      .wk i.off {
+        background: rgba(21, 21, 21, 0.25);
+      }
+      .wkl {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 0.4em;
+        text-align: center;
+        font-weight: 700;
+        font-size: 0.85em;
+      }
+      .cta {
+        margin-top: 0.6em;
+        padding: 0.95em;
+        border-radius: 99px;
+        background: #151515;
+        color: #f4f2ec;
+        text-align: center;
+        font-weight: 700;
+      }
+      .cal {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 0.4em;
+      }
+      .cal i {
+        aspect-ratio: 1;
+        border-radius: 0.35em;
+        background: #e3e0d6;
+      }
+      .leg {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.85em;
+        color: #77746d;
+        margin-top: auto;
+      }
+      .leg span {
+        display: flex;
+        gap: 0.3em;
+      }
+      .leg span i {
+        width: 1em;
+        height: 1em;
+        border-radius: 0.25em;
+      }
+
+      /* launch posters */
+      .posters {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(6px, 1.1cqw, 14px);
+      }
+      .poster {
+        container-type: inline-size;
+        aspect-ratio: 4/5;
+        background: var(--bg-p);
+        color: var(--ink-p);
+        border-radius: 4px;
+        padding: 8%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+        box-shadow: 0 1.5em 3em rgba(0, 0, 0, 0.35);
+      }
+      .pk {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font: 800 7.5cqw/1 var(--lab);
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+      .pk i {
+        width: 9cqw;
+        height: 9cqw;
+        border-radius: 50%;
+        border: 1.6cqw solid currentColor;
+      }
+      .poster svg {
+        width: 56%;
+        align-self: center;
+        display: block;
+      }
+      .poster h4 {
+        font: 700 13cqw/0.95 var(--disp);
+        font-variation-settings: "opsz" 60;
+      }
+
+      /* forma still life */
+      .still {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 6px;
+        box-shadow: 0 3em 6em rgba(0, 0, 0, 0.45);
+      }
+
+      /* contact */
+      .contact {
+        display: grid;
+        place-items: center;
+      }
+      .ct-in {
+        display: grid;
+        grid-template-columns: auto auto;
+        align-items: center;
+        gap: clamp(36px, 6vw, 120px);
+        padding: 110px var(--pad);
+      }
+      .mega2 {
+        font: 700 clamp(54px, 7.2vw, 128px)/0.9 var(--disp);
+        font-variation-settings:
+          "opsz" 60,
+          "SOFT" 0;
+        letter-spacing: -0.005em;
+      }
+      .mega2 .pill {
+        vertical-align: middle;
+        margin-left: 0.3em;
+        font-family: var(--body);
+        font-weight: 500;
+        letter-spacing: 0.03em;
+      }
+      .move {
+        margin-top: clamp(22px, 2.4vw, 36px);
+        font: 500 clamp(14px, 1.2vw, 18px)/1.5 var(--body);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--mute);
+      }
+      .move b {
+        color: var(--ink);
+        font-weight: 800;
+      }
+      .ct-r {
+        display: grid;
+        gap: clamp(12px, 1.2vw, 18px);
+        justify-items: start;
+      }
+      .links {
+        display: grid;
+        gap: 6px;
+      }
+      .links li {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-height: 48px;
+        font: 500 clamp(16px, 1.5vw, 23px)/1.2 var(--body);
+      }
+      .links a {
+        text-decoration: none;
+        overflow-wrap: anywhere;
+      }
+      .links a:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .ic {
+        flex: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        background: var(--ink);
+        color: #151515;
+      }
+      .ic svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .cp {
+        flex: none;
+        min-height: 36px;
+        padding: 0 13px;
+        border: 1px solid var(--hair);
+        border-radius: 999px;
+        background: none;
+        color: var(--dim);
+        font: 600 12px var(--body);
+        cursor: pointer;
+        transition:
+          color 0.2s,
+          border-color 0.2s;
+      }
+      .cp:hover {
+        color: var(--ink);
+        border-color: var(--line);
+      }
+
+      @media (max-width: 980px) {
+        .nav {
+          top: auto;
+          bottom: 12px;
+          max-width: calc(100% - 20px);
+          overflow-x: auto;
+          scrollbar-width: none;
+        }
+        .nav::-webkit-scrollbar {
+          display: none;
+        }
+      }
+      @media (max-width: 900px) {
+        .profile {
+          grid-template-columns: 1fr;
+        }
+        .hi-copy {
+          padding: 96px var(--pad) 32px;
+          max-width: 640px;
+        }
+        .portrait {
+          position: relative;
+          inset: auto;
+          height: min(110vw, 520px);
+          -webkit-mask: linear-gradient(180deg, transparent, #000 22%);
+          mask: linear-gradient(180deg, transparent, #000 22%);
+        }
+        .edu {
+          grid-template-columns: 1fr;
+        }
+        .band {
+          padding: 84px var(--pad) 22px;
+          place-items: start;
+        }
+        .band h2 {
+          writing-mode: horizontal-tb;
+          rotate: none;
+          font-size: clamp(40px, 11vw, 76px);
+        }
+        .edu-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          padding: 28px var(--pad) 90px;
+        }
+        .edu-grid > .card:last-child {
+          grid-column: 1/-1;
+        }
+        .proj {
+          grid-template-columns: 1fr;
+        }
+        .side {
+          padding: 84px var(--pad) 24px;
+        }
+        .stage {
+          padding: 16px var(--pad) 90px;
+        }
+        .fit {
+          width: 100%;
+        }
+        .ct-in {
+          grid-template-columns: 1fr;
+          padding: 96px var(--pad) 120px;
+        }
+        .bl,
+        .br {
+          bottom: 84px;
+        }
+      }
+      @media (max-width: 600px) {
+        .slide {
+          min-height: auto;
+        }
+        .intro {
+          min-height: 88svh;
+        }
+        .divider {
+          min-height: 62svh;
+        }
+        .edu-grid {
+          grid-template-columns: 1fr;
+        }
+        .posters {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .phones {
+          gap: 2cqw;
+        }
+        .phone {
+          width: 30cqw;
+        }
+        .phone.big {
+          width: 34cqw;
+        }
+        .side p {
+          text-align: left;
+        }
+        .hi-copy p {
+          text-align: left;
+        }
+        .tr.note {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .s1,
+        .s2 {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <symbol id="spk" viewBox="0 0 100 100">
+          <path
+            d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"
+          />
+        </symbol>
+        <filter id="bl1" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="80" />
+        </filter>
+        <filter id="bl2" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="30" />
+        </filter>
+        <filter id="bl3" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="9" />
+        </filter>
+      </defs>
+    </svg>
+
+    <nav class="nav" aria-label="Sections">
+      <a href="#intro" class="on">Intro</a><a href="#profile">Profile</a
+      ><a href="#education">Education</a><a href="#products">Products</a
+      ><a href="#contact">Get in touch</a>
+    </nav>
+
+    <main>
+      <!-- INTRO -->
+      <section class="slide intro topo" id="intro" data-nav>
+        <p class="corner tr note">
+          Every product shown here was designed<br />and built in-house, from
+          idea to launch.
+        </p>
+        <div class="intro-in">
+          <span class="pill">Product designer &amp; developer</span>
+          <h1 class="mega" aria-label="Portfolio">
+            <span aria-hidden="true"
+              >PORTF<span>O</span>LI<span class="star">O</span></span
+            >
+            <span class="smear s1" aria-hidden="true">PORTFOLIO</span>
+            <span class="smear s2" aria-hidden="true">PORTFOLIO</span>
+          </h1>
+          <p class="name">Ryan Hale <span class="pill sm">2026</span></p>
+        </div>
+        <p class="corner bl">Built on curiosity,<br />shipped with care.</p>
+      </section>
+
+      <!-- HERO PROFILE -->
+      <section class="slide profile" id="profile" data-nav>
+        <div class="hi-copy">
+          <h2 class="hi">
+            Hi!<svg class="spark" aria-hidden="true"><use href="#spk" /></svg>
+          </h2>
+          <p>
+            I'm Ryan, a product designer and developer who has spent the last
+            five years turning rough ideas into products people come back to.
+            I've worked with early-stage start-ups and established studios, and
+            every project has pushed me to look harder at the problem before
+            reaching for a solution.
+          </p>
+          <p>
+            What I enjoy most is the whole journey: research, flows, visual
+            design, then the code that brings it to life. Owning both sides
+            means fewer handoffs, faster iterations and details that survive all
+            the way to launch.
+          </p>
+          <p>
+            For me, a good product is quiet. It respects people's time, explains
+            itself and feels considered in every state, from the first empty
+            screen to the thousandth record. Each new brief is a chance to make
+            something clearer, kinder and more useful.
+          </p>
+        </div>
+        <!-- Portrait: replace this <svg> with <img src="your-photo.jpg" alt="Your name" style="width:100%;height:100%;object-fit:cover;filter:grayscale(1)"> -->
+        <figure class="portrait">
+          <svg
+            viewBox="0 0 900 760"
+            preserveAspectRatio="xMidYMid slice"
+            role="img"
+            aria-label="Portrait placeholder: a person in a dark jacket lit through window blinds"
+          >
+            <defs>
+              <linearGradient id="pw" x1="0" x2="1">
+                <stop offset="0" stop-color="#1b1b1b" />
+                <stop offset=".26" stop-color="#4d4d4d" />
+                <stop offset=".42" stop-color="#cfcfcf" />
+                <stop offset=".62" stop-color="#e2e2e2" />
+                <stop offset="1" stop-color="#9d9d9d" />
+              </linearGradient>
+              <linearGradient id="pj" x1="0" x2="1">
+                <stop offset="0" stop-color="#4c4c4c" />
+                <stop offset=".33" stop-color="#1f1f1f" />
+                <stop offset="1" stop-color="#0b0b0b" />
+              </linearGradient>
+              <linearGradient id="rim" x1="0" x2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity=".95" />
+                <stop offset=".42" stop-color="#fff" stop-opacity="0" />
+              </linearGradient>
+              <pattern
+                id="blind"
+                width="30"
+                height="40"
+                patternUnits="userSpaceOnUse"
+              >
+                <rect width="17" height="40" fill="#fff" />
+              </pattern>
+              <path
+                id="sil"
+                d="M600 186C652 186 686 222 688 276C690 296 688 312 685 326C694 322 700 332 697 348C694 362 686 370 678 372C670 396 654 416 642 428L644 462C662 482 704 496 752 512C804 530 832 572 840 640L854 790H346L360 640C368 572 396 530 448 512C496 496 538 482 556 462L558 428C546 416 530 396 522 372C514 370 506 362 503 348C500 332 506 322 515 326C512 312 510 296 512 276C514 222 548 186 600 186Z"
+              />
+              <clipPath id="fig"><use href="#sil" /></clipPath>
+              <filter id="grain">
+                <feTurbulence
+                  type="fractalNoise"
+                  baseFrequency=".8"
+                  numOctaves="2"
+                  stitchTiles="stitch"
+                />
+                <feColorMatrix type="saturate" values="0" />
+                <feComponentTransfer>
+                  <feFuncA type="table" tableValues="0 .16" />
+                </feComponentTransfer>
+              </filter>
+            </defs>
+            <rect width="900" height="760" fill="url(#pw)" />
+            <rect
+              x="230"
+              y="0"
+              width="210"
+              height="760"
+              fill="url(#blind)"
+              opacity=".55"
+              filter="url(#bl3)"
+            />
+            <rect
+              x="230"
+              y="0"
+              width="210"
+              height="760"
+              fill="#000"
+              opacity=".12"
+            />
+            <g transform="rotate(7 650 380)" opacity=".13" filter="url(#bl3)">
+              <rect
+                x="470"
+                y="-80"
+                width="480"
+                height="920"
+                fill="url(#blind)"
+              />
+            </g>
+            <ellipse
+              cx="610"
+              cy="770"
+              rx="330"
+              ry="60"
+              fill="#000"
+              opacity=".35"
+              filter="url(#bl3)"
+            />
+            <use href="#sil" fill="url(#pj)" />
+            <g clip-path="url(#fig)">
+              <ellipse
+                cx="566"
+                cy="300"
+                rx="52"
+                ry="86"
+                fill="#7a7a7a"
+                opacity=".38"
+                filter="url(#bl3)"
+              />
+              <path
+                d="M562 470L600 552L638 470L600 500Z"
+                fill="#555"
+                opacity=".5"
+              />
+              <g transform="rotate(7 650 380)" opacity=".12" filter="url(#bl3)">
+                <rect
+                  x="470"
+                  y="-80"
+                  width="480"
+                  height="920"
+                  fill="url(#blind)"
+                />
+              </g>
+            </g>
+            <use
+              href="#sil"
+              fill="none"
+              stroke="url(#rim)"
+              stroke-width="10"
+              opacity=".3"
+              filter="url(#bl3)"
+            />
+            <use
+              href="#sil"
+              fill="none"
+              stroke="url(#rim)"
+              stroke-width="2.5"
+            />
+            <rect width="900" height="760" filter="url(#grain)" />
+          </svg>
+        </figure>
+        <p class="corner bl">Built on curiosity,<br />shipped with care.</p>
+        <p class="corner br cap">Portfolio – 2026</p>
+      </section>
+
+      <!-- EDUCATION -->
+      <section class="slide edu topo b" id="education" data-nav>
+        <div class="band"><h2>Education</h2></div>
+        <div class="edu-grid">
+          <div class="col">
+            <article class="card">
+              <h3>Degrees</h3>
+              <dl class="deg">
+                <dt>2022–2024</dt>
+                <dd>
+                  MSc Human–Computer Interaction<small
+                    >Northbridge University</small
+                  >
+                </dd>
+                <dt>2018–2022</dt>
+                <dd>
+                  BSc Computer Science &amp; Design<small
+                    >Lakeside Institute of Technology</small
+                  >
+                </dd>
+                <dt>2016–2018</dt>
+                <dd>
+                  Higher Secondary, Science<small>Greenfield College</small>
+                </dd>
+              </dl>
+            </article>
+            <article class="card">
+              <h3>Languages</h3>
+              <ul class="lang">
+                <li>English <span>Professional</span></li>
+                <li>Spanish <span>Conversational</span></li>
+                <li>German <span>Beginner</span></li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Software</h3>
+              <div class="tools" id="tools"></div>
+            </article>
+          </div>
+          <article class="card">
+            <h3>Learning path</h3>
+            <ul class="tline" id="path"></ul>
+          </article>
+          <article class="card">
+            <h3>Skills</h3>
+            <ul class="skills" id="skills"></ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- PRODUCTS -->
+      <div id="products" data-nav>
+        <section class="slide divider topo">
+          <svg
+            class="swoosh"
+            viewBox="0 0 1440 780"
+            preserveAspectRatio="xMidYMid slice"
+            aria-hidden="true"
+          >
+            <path
+              d="M-220 930C140 800 360 560 700 480S1160 330 1700-160"
+              fill="none"
+              stroke="#0f6005"
+              stroke-width="520"
+              filter="url(#bl1)"
+            />
+            <path
+              d="M-220 890C140 760 360 520 700 440S1160 290 1700-200"
+              fill="none"
+              stroke="#2fcc12"
+              stroke-width="120"
+              filter="url(#bl2)"
+            />
+            <path
+              d="M-220 862C140 732 360 492 700 412S1160 262 1700-228"
+              fill="none"
+              stroke="#b6ff95"
+              stroke-width="22"
+              filter="url(#bl2)"
+              opacity=".55"
+            />
+          </svg>
+          <h2 class="divt">Digital <span>products</span></h2>
+        </section>
+
+        <section class="slide proj" aria-label="Pulse Analytics">
+          <p class="corner tl cap">Digital products</p>
+          <p class="corner tr cap">Portfolio – 2026</p>
+          <div class="side">
+            <h3>Pulse Analytics</h3>
+            <p>
+              A calm analytics dashboard for small product teams. Pulse turns
+              raw events into the four numbers that matter each morning, with
+              plain-language notes on what changed and why. I led research,
+              interface design and the front-end build, from first sketch to a
+              shared component library.
+            </p>
+            <dl class="meta">
+              <dt>Role</dt>
+              <dd>Design &amp; front-end</dd>
+              <dt>Year</dt>
+              <dd>2026</dd>
+              <dt>Stack</dt>
+              <dd>React, TypeScript, D3</dd>
+            </dl>
+            <a class="btn" href="#contact"
+              >Request a demo <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="stage">
+            <div
+              class="fit web"
+              role="img"
+              aria-label="Pulse dashboard mock-up showing four key figures, an active-users chart and top channels"
+            >
+              <div class="wbar">
+                <i></i><i></i><i></i><span>pulse.app/overview</span>
+              </div>
+              <div class="app">
+                <div class="rail">
+                  <b></b><i class="on"></i><i></i><i></i><i></i>
+                </div>
+                <div class="main">
+                  <div class="wtop">
+                    <div>
+                      <small>Good morning, Maya</small><strong>Overview</strong>
+                    </div>
+                    <span class="chip">Last 30 days</span>
+                  </div>
+                  <div class="kpis" id="kpis"></div>
+                  <div class="row2">
+                    <div class="wcard">
+                      <div class="wch">
+                        <b>Active users</b><span>Daily</span>
+                      </div>
+                      <svg
+                        id="area"
+                        viewBox="0 0 300 100"
+                        preserveAspectRatio="none"
+                      ></svg>
+                    </div>
+                    <div class="wcard">
+                      <div class="wch">
+                        <b>Top channels</b><span>Share</span>
+                      </div>
+                      <div class="chan" id="chan"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="corner bl">Made to be used,<br />built to last.</p>
+        </section>
+
+        <section class="slide proj" aria-label="Orbit Habit Tracker">
+          <p class="corner tl cap">Digital products</p>
+          <p class="corner tr cap">Portfolio – 2026</p>
+          <div class="side">
+            <h3>Orbit Habit Tracker</h3>
+            <p>
+              A habit tracker that rewards consistency rather than perfection.
+              Streaks bend instead of breaking, so one missed day never wipes
+              out a month of progress. Designed for one-thumb use, with offline
+              sync and a weekly reflection view.
+            </p>
+            <dl class="meta">
+              <dt>Role</dt>
+              <dd>Product design</dd>
+              <dt>Year</dt>
+              <dd>2025</dd>
+              <dt>Platform</dt>
+              <dd>iOS &amp; Android</dd>
+            </dl>
+            <a class="btn" href="#contact"
+              >Request a demo <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="stage">
+            <div
+              class="fit phones"
+              role="img"
+              aria-label="Three Orbit app screens: today's habits, a 23-day streak and a monthly calendar"
+            >
+              <div class="phone">
+                <div class="scr">
+                  <small>Tuesday, 8 December</small>
+                  <h5>Today</h5>
+                  <div class="ringw">
+                    <svg viewBox="0 0 100 100">
+                      <circle
+                        cx="50"
+                        cy="50"
+                        r="40"
+                        fill="none"
+                        stroke="#e3e0d6"
+                        stroke-width="11"
+                      />
+                      <circle
+                        cx="50"
+                        cy="50"
+                        r="40"
+                        fill="none"
+                        stroke="#3ad11c"
+                        stroke-width="11"
+                        stroke-linecap="round"
+                        stroke-dasharray="188.5 251.3"
+                        transform="rotate(-90 50 50)"
+                      /></svg
+                    ><b>3/4</b>
+                  </div>
+                  <ul class="hab">
+                    <li><i class="ok"></i>Read 20 pages</li>
+                    <li><i class="ok"></i>Walk 6,000 steps</li>
+                    <li><i class="ok"></i>No phone after 10</li>
+                    <li><i></i>Stretch 10 min</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="phone big">
+                <div class="scr g">
+                  <small style="color: #15151599">Current streak</small>
+                  <div class="n">23</div>
+                  <h5>days in a row</h5>
+                  <div class="wk" id="wk"></div>
+                  <div class="wkl">
+                    <span>M</span><span>T</span><span>W</span><span>T</span
+                    ><span>F</span><span>S</span><span>S</span>
+                  </div>
+                  <div class="cta">Log today</div>
+                </div>
+              </div>
+              <div class="phone">
+                <div class="scr">
+                  <small>Monthly view</small>
+                  <h5>December</h5>
+                  <div class="cal" id="cal"></div>
+                  <div class="leg">
+                    Less
+                    <span
+                      ><i style="background: #e3e0d6"></i
+                      ><i style="background: #a6ea93"></i
+                      ><i style="background: #6cdb52"></i
+                      ><i style="background: #3ad11c"></i
+                    ></span>
+                    More
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="corner bl">Made to be used,<br />built to last.</p>
+        </section>
+
+        <section class="slide proj" aria-label="Launch Visual System">
+          <p class="corner tl cap">Digital products</p>
+          <p class="corner tr cap">Portfolio – 2026</p>
+          <div class="side">
+            <h3>Launch Visual System</h3>
+            <p>
+              Store art, social posts and launch posters for the Pulse 2.0 and
+              Orbit releases. Everything is built on one grid and three colour
+              rules, so a new format can be produced in minutes and still look
+              like part of the family.
+            </p>
+            <dl class="meta">
+              <dt>Role</dt>
+              <dd>Art direction</dd>
+              <dt>Year</dt>
+              <dd>2025</dd>
+              <dt>Formats</dt>
+              <dd>Social, store, print</dd>
+            </dl>
+          </div>
+          <div class="stage">
+            <div
+              class="fit posters"
+              id="posters"
+              role="img"
+              aria-label="Eight launch posters in bold colours for Pulse, Orbit and Forma"
+            ></div>
+          </div>
+          <p class="corner bl">Made to be used,<br />built to last.</p>
+        </section>
+
+        <section class="slide divider topo b">
+          <svg
+            class="swoosh"
+            viewBox="0 0 1440 780"
+            preserveAspectRatio="xMidYMid slice"
+            aria-hidden="true"
+          >
+            <path
+              d="M1660 930C1300 800 1080 560 740 480S280 330-260-160"
+              fill="none"
+              stroke="#0f6005"
+              stroke-width="520"
+              filter="url(#bl1)"
+            />
+            <path
+              d="M1660 890C1300 760 1080 520 740 440S280 290-260-200"
+              fill="none"
+              stroke="#2fcc12"
+              stroke-width="120"
+              filter="url(#bl2)"
+            />
+            <path
+              d="M1660 862C1300 732 1080 492 740 412S280 262-260-228"
+              fill="none"
+              stroke="#b6ff95"
+              stroke-width="22"
+              filter="url(#bl2)"
+              opacity=".55"
+            />
+          </svg>
+          <h2 class="divt">Physical <span>products</span></h2>
+        </section>
+
+        <section class="slide proj" aria-label="Forma Objects">
+          <p class="corner tl cap">Physical products</p>
+          <p class="corner tr cap">Portfolio – 2026</p>
+          <div class="side">
+            <h3>Forma Objects</h3>
+            <p>
+              A line of 3D-printed vases and planters, modelled parametrically
+              so each piece is printed to order. Made in recycled PLA, with the
+              layer lines kept as the finish rather than sanded away as a flaw.
+            </p>
+            <dl class="meta">
+              <dt>Role</dt>
+              <dd>Design &amp; production</dd>
+              <dt>Year</dt>
+              <dd>2026</dd>
+              <dt>Material</dt>
+              <dd>Recycled PLA</dd>
+            </dl>
+            <a class="btn" href="#contact"
+              >Order a piece <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="stage">
+            <svg
+              class="fit still"
+              viewBox="0 0 1000 620"
+              role="img"
+              aria-label="Three 3D-printed objects on plinths: a tall bone vase, a sage bulb vase and a terracotta planter"
+            >
+              <defs>
+                <radialGradient id="fw" cx=".5" cy=".1" r=".85">
+                  <stop offset="0" stop-color="#4b4a46" />
+                  <stop offset=".55" stop-color="#272725" />
+                  <stop offset="1" stop-color="#171717" />
+                </radialGradient>
+                <linearGradient id="ff" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#2d2c29" />
+                  <stop offset="1" stop-color="#141414" />
+                </linearGradient>
+                <linearGradient id="fp" x1="0" x2="1">
+                  <stop offset="0" stop-color="#3b3a37" />
+                  <stop offset="1" stop-color="#222221" />
+                </linearGradient>
+                <linearGradient id="va" x1="0" x2="1">
+                  <stop offset="0" stop-color="#f4f0e7" />
+                  <stop offset=".55" stop-color="#d0cabe" />
+                  <stop offset="1" stop-color="#7f7a71" />
+                </linearGradient>
+                <linearGradient id="vb" x1="0" x2="1">
+                  <stop offset="0" stop-color="#c3d6bc" />
+                  <stop offset=".55" stop-color="#829b7b" />
+                  <stop offset="1" stop-color="#465744" />
+                </linearGradient>
+                <linearGradient id="vc" x1="0" x2="1">
+                  <stop offset="0" stop-color="#ea9168" />
+                  <stop offset=".55" stop-color="#b85a35" />
+                  <stop offset="1" stop-color="#6e331d" />
+                </linearGradient>
+                <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fff" stop-opacity=".14" />
+                  <stop offset="1" stop-color="#fff" stop-opacity="0" />
+                </linearGradient>
+                <pattern
+                  id="ll"
+                  width="10"
+                  height="5"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <rect width="10" height="1.4" fill="#000" opacity=".2" />
+                </pattern>
+                <pattern
+                  id="rib"
+                  width="11"
+                  height="10"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <rect width="3" height="10" fill="#000" opacity=".13" />
+                </pattern>
+                <path
+                  id="vA"
+                  d="M222 400C206 330 202 262 232 204C240 188 241 172 237 150H313C309 172 310 188 318 204C348 262 344 330 328 400Z"
+                />
+                <path
+                  id="vB"
+                  d="M452 330C420 290 418 222 462 180C478 164 482 140 474 112H546C538 140 542 164 558 180C602 222 600 290 568 330Z"
+                />
+                <path
+                  id="vC"
+                  d="M690 440C677 402 677 374 695 352H825C843 374 843 402 830 440Z"
+                />
+              </defs>
+              <rect width="1000" height="620" fill="url(#fw)" />
+              <rect y="455" width="1000" height="165" fill="url(#ff)" />
+              <polygon points="420,0 580,0 930,620 70,620" fill="url(#beam)" />
+              <rect x="150" y="400" width="250" height="220" fill="url(#fp)" />
+              <rect x="150" y="400" width="250" height="4" fill="#5a5853" />
+              <rect x="400" y="330" width="220" height="290" fill="url(#fp)" />
+              <rect x="400" y="330" width="220" height="4" fill="#64625c" />
+              <rect x="620" y="440" width="250" height="180" fill="url(#fp)" />
+              <rect x="620" y="440" width="250" height="4" fill="#5a5853" />
+              <ellipse
+                cx="282"
+                cy="401"
+                rx="66"
+                ry="6"
+                fill="#000"
+                opacity=".6"
+                filter="url(#bl3)"
+              />
+              <ellipse
+                cx="514"
+                cy="331"
+                rx="66"
+                ry="6"
+                fill="#000"
+                opacity=".6"
+                filter="url(#bl3)"
+              />
+              <ellipse
+                cx="764"
+                cy="441"
+                rx="80"
+                ry="6"
+                fill="#000"
+                opacity=".6"
+                filter="url(#bl3)"
+              />
+              <use href="#vA" fill="url(#va)" />
+              <use href="#vA" fill="url(#ll)" />
+              <ellipse cx="275" cy="150" rx="38" ry="6" fill="#4a4740" />
+              <use href="#vB" fill="url(#vb)" />
+              <use href="#vB" fill="url(#rib)" />
+              <use href="#vB" fill="url(#ll)" />
+              <ellipse cx="510" cy="112" rx="36" ry="5.5" fill="#33402f" />
+              <g fill="#2fa313">
+                <path
+                  d="M760 356C742 300 704 286 688 296C704 318 736 342 760 356Z"
+                />
+                <path
+                  d="M762 356C770 292 806 268 826 276C816 304 790 336 762 356Z"
+                />
+              </g>
+              <g fill="#3ad11c">
+                <path
+                  d="M758 356C730 318 734 262 750 246C764 270 768 318 758 356Z"
+                />
+                <path
+                  d="M764 356C782 322 820 312 838 322C822 342 792 354 764 356Z"
+                />
+              </g>
+              <use href="#vC" fill="url(#vc)" />
+              <use href="#vC" fill="url(#ll)" />
+              <ellipse cx="760" cy="352" rx="65" ry="7" fill="#5a2a16" />
+            </svg>
+          </div>
+          <p class="corner bl">Made to be used,<br />built to last.</p>
+        </section>
+      </div>
+
+      <!-- GET IN TOUCH -->
+      <section class="slide contact topo" id="contact" data-nav>
+        <p class="corner tr note">
+          Every product shown here was designed<br />and built in-house, from
+          idea to launch.
+        </p>
+        <div class="ct-in">
+          <div>
+            <h2 class="mega2">
+              GET IN<br />T<span class="star">O</span>UCH!
+              <span class="pill sm">2026</span>
+            </h2>
+            <p class="move">
+              <b>Your turn!</b><br />Let's build something worth using.
+            </p>
+          </div>
+          <div class="ct-r">
+            <span class="pill sm">Open for new projects</span>
+            <ul class="links">
+              <li>
+                <span class="ic"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9" />
+                    <path
+                      d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"
+                    /></svg></span
+                ><a href="https://ryanhale.example" rel="noopener"
+                  >ryanhale.example</a
+                >
+              </li>
+              <li>
+                <span class="ic"
+                  ><svg viewBox="0 0 24 24">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path d="M3.5 6.5 12 13l8.5-6.5" /></svg></span
+                ><a href="mailto:hello@ryanhale.example"
+                  >hello@ryanhale.example</a
+                ><button
+                  class="cp"
+                  type="button"
+                  data-copy="hello@ryanhale.example"
+                >
+                  Copy
+                </button>
+              </li>
+              <li>
+                <span class="ic"
+                  ><svg viewBox="0 0 24 24">
+                    <path
+                      d="M6.6 3.5h2.8l1.4 4.2-2 1.4a12 12 0 0 0 6.1 6.1l1.4-2 4.2 1.4v2.8a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"
+                    /></svg></span
+                ><a href="tel:+15550142019">+1 555 014 2019</a
+                ><button class="cp" type="button" data-copy="+1 555 014 2019">
+                  Copy
+                </button>
+              </li>
+              <li>
+                <span class="ic"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="4" />
+                    <path
+                      d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.9 7.9"
+                    /></svg></span
+                ><span>@ryanhale.design</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <p class="corner bl">Built on curiosity,<br />shipped with care.</p>
+        <p class="corner br">
+          Sample content: swap in your own name,<br />story, products and photo.
+        </p>
+      </section>
+    </main>
+
+    <script>
+      {
+        const root = document.documentElement;
+
+        /* warped contour lines, drawn once and used as slide backgrounds */
+        const rng = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647;
+        const topo = (seed) => {
+          const r = rng(seed),
+            W = 1440,
+            H = 780,
+            N = 52;
+          const B = Array.from({ length: 6 }, (_, k) => ({
+            x: ((k + 0.5) / 6) * W + (r() - 0.5) * 200,
+            y: r() * H,
+            a: (k % 2 ? 1 : -1) * (130 + r() * 150),
+            sx: 140 + r() * 180,
+            sy: 150 + r() * 220,
+          }));
+          const R = { x: r() * W, y: r() * H };
+          let d = "";
+          for (let i = -10; i <= N + 10; i++) {
+            const x0 = (i * W) / N;
+            let p = "";
+            for (let y = -30; y <= H + 30; y += 12) {
+              let dx = 0;
+              for (const b of B)
+                dx +=
+                  b.a *
+                  Math.exp(
+                    -((x0 - b.x) ** 2) / (2 * b.sx ** 2) -
+                      (y - b.y) ** 2 / (2 * b.sy ** 2),
+                  );
+              dx +=
+                16 *
+                Math.sin(y / 18) *
+                Math.exp(-((x0 - R.x) ** 2) / 30000 - (y - R.y) ** 2 / 26000);
+              p += (p ? "L" : "M") + (x0 + dx).toFixed(1) + " " + y;
+            }
+            d += p;
+          }
+          const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${W} ${H}' preserveAspectRatio='none'><path d='${d}' fill='none' stroke='#ffffff' stroke-opacity='.065' stroke-width='1.2' vector-effect='non-scaling-stroke'/></svg>`;
+          return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+        };
+        root.style.setProperty("--topo-a", topo(4211));
+        root.style.setProperty("--topo-b", topo(90731));
+
+        /* education content */
+        const tools = [
+          ["Fg", "#b18cff"],
+          ["Ps", "#31a8ff"],
+          ["Ai", "#ff9a00"],
+          ["Ae", "#c3a4ff"],
+          ["Bl", "#f5792a"],
+          ["Js", "#f7df1e"],
+        ];
+        document.getElementById("tools").innerHTML = tools
+          .map(
+            ([t, c]) =>
+              `<span class="tool" style="color:${c}" title="${t}">${t}</span>`,
+          )
+          .join("");
+
+        const path = [
+          [
+            "Interaction Design Specialization",
+            "Online",
+            "UX research, prototyping",
+            "2024",
+          ],
+          [
+            "Advanced React Patterns",
+            "Workshop",
+            "State, performance, testing",
+            "2024",
+          ],
+          [
+            "3D Modelling for Products",
+            "Course",
+            "Parametric CAD, print prep",
+            "2023",
+          ],
+          [
+            "Design Systems in Practice",
+            "Bootcamp",
+            "Tokens, components, docs",
+            "2023",
+          ],
+          [
+            "Front-End Developer Certificate",
+            "Certificate",
+            "HTML, CSS, JavaScript",
+            "2022",
+          ],
+          [
+            "Digital Fabrication Lab",
+            "Studio",
+            "FDM, resin, laser cutting",
+            "2021",
+          ],
+          [
+            "Typography Fundamentals",
+            "Course",
+            "Type pairing, hierarchy",
+            "2020",
+          ],
+        ];
+        document.getElementById("path").innerHTML = path
+          .map(
+            ([t, g, s, y]) =>
+              `<li><b>${t}</b><span class="tag">${g}</span><br>${s}<time>${y}</time></li>`,
+          )
+          .join("");
+
+        const skills = [
+          [
+            "Product design",
+            [
+              "User research & interviews",
+              "Flows & wireframes",
+              "Interaction design",
+              "Usability testing",
+            ],
+          ],
+          [
+            "Front-end engineering",
+            ["HTML, CSS & motion", "React & TypeScript", "Accessibility"],
+          ],
+          [
+            "Visual & brand",
+            ["Art direction", "Typography", "Presentation design"],
+          ],
+          [
+            "3D & making",
+            ["Parametric CAD", "3D printing, FDM & resin", "Product rendering"],
+          ],
+        ];
+        document.getElementById("skills").innerHTML = skills
+          .map(([h, list]) => `<li><h4>${h}</h4>${list.join("<br>")}</li>`)
+          .join("");
+
+        /* pulse dashboard */
+        const kpis = [
+          ["Active users", "12,480", "+8.2%"],
+          ["Revenue", "$48.2k", "+4.1%"],
+          ["Churn", "2.1%", "−0.3 pts"],
+          ["NPS", "61", "+5"],
+        ];
+        document.getElementById("kpis").innerHTML = kpis
+          .map(
+            ([l, v, c]) =>
+              `<div class="kpi"><small>${l}</small><strong>${v}</strong><em>${c}</em></div>`,
+          )
+          .join("");
+        const series = [
+          42, 45, 44, 48, 52, 50, 55, 58, 56, 61, 60, 64, 66, 63, 68, 71, 69,
+          74, 73, 77, 80, 78, 83, 85, 83, 88, 90, 89, 93, 96,
+        ];
+        const pts = series.map((v, i) => [
+          (i * 300) / (series.length - 1),
+          100 - (v - 30) * 1.25,
+        ]);
+        const line = pts
+          .map(
+            (p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1),
+          )
+          .join("");
+        document.getElementById("area").innerHTML =
+          `<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ad11c" stop-opacity=".35"/><stop offset="1" stop-color="#3ad11c" stop-opacity="0"/></linearGradient></defs>` +
+          [25, 50, 75]
+            .map(
+              (y) =>
+                `<line x1="0" x2="300" y1="${y}" y2="${y}" stroke="#2a2a2a" vector-effect="non-scaling-stroke"/>`,
+            )
+            .join("") +
+          `<path d="${line}L300 100L0 100Z" fill="url(#ag)"/><path d="${line}" fill="none" stroke="#3ad11c" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+        const chan = [
+          ["Organic search", 46],
+          ["Referral", 27],
+          ["Social", 17],
+          ["Email", 10],
+        ];
+        document.getElementById("chan").innerHTML = chan
+          .map(
+            ([n, v]) =>
+              `<div><span>${n}</span><span>${v}%</span></div><p><i style="width:${v / 0.46}%"></i></p>`,
+          )
+          .join("");
+
+        /* orbit app */
+        document.getElementById("wk").innerHTML = [60, 85, 70, 100, 90, 0, 75]
+          .map(
+            (h) =>
+              `<i class="${h ? "" : "off"}" style="height:${h || 12}%"></i>`,
+          )
+          .join("");
+        const heat = ["#e3e0d6", "#a6ea93", "#6cdb52", "#3ad11c"];
+        const days = [
+          0, 1, 2, 3, 3, 2, 0, 1, 3, 3, 2, 3, 1, 0, 2, 3, 3, 3, 2, 3, 3, 3, 3,
+          2, 3, 3, 1, 3, 3, 2, 0, 0, 0, 0, 0,
+        ];
+        document.getElementById("cal").innerHTML = days
+          .map(
+            (v, i) =>
+              `<i style="background:${i > 29 ? "transparent" : heat[v]}"></i>`,
+          )
+          .join("");
+
+        /* launch posters */
+        const shape = {
+          ring: (c) =>
+            `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="none" stroke="${c}" stroke-opacity=".22" stroke-width="13"/><circle cx="50" cy="50" r="36" fill="none" stroke="${c}" stroke-width="13" stroke-dasharray="170 400" stroke-linecap="round" transform="rotate(-90 50 50)"/></svg>`,
+          dots: (c) =>
+            `<svg viewBox="0 0 100 100">${[1, 0.25, 0.6, 1, 0.25, 1, 0.6, 0.25, 1, 0.6, 1, 0.25, 0.6, 0.25, 1, 1].map((o, i) => `<circle cx="${17 + (i % 4) * 22}" cy="${17 + Math.floor(i / 4) * 22}" r="8" fill="${c}" opacity="${o}"/>`).join("")}</svg>`,
+          arch: (c) =>
+            `<svg viewBox="0 0 100 100"><path d="M16 100V54a34 34 0 0 1 68 0v46" fill="none" stroke="${c}" stroke-width="13"/><circle cx="50" cy="56" r="11" fill="${c}"/></svg>`,
+          bars: (c) =>
+            `<svg viewBox="0 0 100 100">${[40, 62, 52, 78, 96].map((h, i) => `<rect x="${6 + i * 19}" y="${100 - h}" width="13" height="${h}" rx="3" fill="${c}"/>`).join("")}</svg>`,
+          lines: (c) =>
+            `<svg viewBox="0 0 100 100">${Array.from({ length: 12 }, (_, i) => {
+              const w = 16 + 26 * Math.sin(((i + 1) / 13) * Math.PI);
+              return `<rect x="${(50 - w).toFixed(1)}" y="${6 + i * 7.6}" width="${(2 * w).toFixed(1)}" height="4.6" rx="2.3" fill="${c}"/>`;
+            }).join("")}</svg>`,
+        };
+        const posters = [
+          ["#3ad11c", "#10200a", "Pulse 2.0", "Know your<br>numbers.", "ring"],
+          ["#f4f2ec", "#1b1b1b", "Orbit", "Streaks<br>that bend.", "dots"],
+          ["#ff5a2c", "#1d0c05", "Forma", "Printed<br>to order.", "arch"],
+          [
+            "#2338ff",
+            "#f4f2ec",
+            "Pulse 2.0",
+            "Four numbers.<br>Daily.",
+            "bars",
+          ],
+          ["#151515", "#3ad11c", "Orbit", "Day 23.", "ring"],
+          [
+            "#ffd23f",
+            "#1b1b1b",
+            "Forma",
+            "Layer lines<br>on purpose.",
+            "lines",
+          ],
+          ["#ff9ecf", "#1b1b1b", "Orbit", "Miss a day.<br>Keep going.", "arch"],
+          ["#0f4d2e", "#e9f7e1", "Pulse 2.0", "Out now.", "dots"],
+        ];
+        document.getElementById("posters").innerHTML = posters
+          .map(
+            ([bg, ink, k, t, s]) =>
+              `<div class="poster" style="--bg-p:${bg};--ink-p:${ink}"><div class="pk"><span>${k}</span><i></i></div>${shape[s](ink)}<h4>${t}</h4></div>`,
+          )
+          .join("");
+
+        /* nav highlight */
+        const links = [...document.querySelectorAll(".nav a")];
+        const navObs = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (e.isIntersecting)
+                links.forEach((a) =>
+                  a.classList.toggle("on", a.hash === "#" + e.target.id),
+                );
+            }),
+          { rootMargin: "-50% 0px -50% 0px" },
+        );
+        document
+          .querySelectorAll("[data-nav]")
+          .forEach((s) => navObs.observe(s));
+
+        /* copy buttons */
+        document.addEventListener("click", async (e) => {
+          const b = e.target.closest(".cp");
+          if (!b) return;
+          try {
+            await navigator.clipboard.writeText(b.dataset.copy);
+            b.textContent = "Copied";
+          } catch {
+            const r = document.createRange();
+            r.selectNodeContents(b.previousElementSibling);
+            const s = getSelection();
+            s.removeAllRanges();
+            s.addRange(r);
+            b.textContent = "Press Ctrl+C";
+          }
+          setTimeout(() => {
+            b.textContent = "Copy";
+          }, 1800);
+        });
+      }
+    </script>
+  </body>
+</html>
